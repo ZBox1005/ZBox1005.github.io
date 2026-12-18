@@ -76,7 +76,7 @@ export default function ProjectShowcase({ projects, title = 'Recent Projects', d
                             <div>
                                 <div className="project-meta">
                                     <p>{active.category}</p>
-                                    {active.papers && active.papers.length > 1 && active.papers.map(paper => (
+                                    {active.papers?.map(paper => (
                                         paper.href ? (
                                             <a key={paper.title} className="project-paper" href={paper.href}
                                                 target="_blank" rel="noopener noreferrer" title={paper.title}

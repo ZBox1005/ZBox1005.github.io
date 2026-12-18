@@ -505,7 +505,7 @@ a.project-paper:hover, a.project-paper:focus-visible { background: var(--accent-
 @media (max-width: 40rem) {
   .project-steps span { display: none; }
   .project-caption { align-items: flex-start; flex-direction: column; gap: .5rem; padding: .9rem 1rem; }
-  .project-meta p { width: 100%; }
+  .project-meta:has(.project-paper + .project-paper) p { width: 100%; }
   .project-caption h3 span { display: block; margin: .15rem 0 0; }
   .project-poster { padding: .2rem; }
   .project-index { margin-right: -5vw; padding-right: 5vw; }
