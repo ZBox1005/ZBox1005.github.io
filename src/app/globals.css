@@ -43,20 +43,20 @@
   .highlight-progress { animation: none; }
 }
 
-/* Default to light theme colors - no system preference detection */
+/* The first-paint script and ThemeProvider resolve system or explicit preferences. */
 :root,
 .light {
-  /* Light theme colors */
-  --background: #fefffe;
+  color-scheme: light;
+  --background: #ffffff;
   --foreground: #0f172a;
   
-  /* Brand colors - Deep Navy & Gold */
-  --primary: #1e293b;
+  /* Ink and alpine green */
+  --primary: #172e36;
   --primary-light: #334155;
   --primary-dark: #0f172a;
-  --accent: #d4a562;
-  --accent-light: #e4b976;
-  --accent-dark: #b8914d;
+  --accent: #106c66;
+  --accent-light: #3b9489;
+  --accent-dark: #0b5d59;
   
   /* Neutral colors */
   --neutral-50: #f8fafc;
@@ -176,6 +176,7 @@ html[data-locale^="zh"] {
 
 /* Dark mode styles */
 .dark {
+  color-scheme: dark;
   --background: #0f172a;
   --foreground: #f8fafc;
   
@@ -183,9 +184,9 @@ html[data-locale^="zh"] {
   --primary: #f8fafc;
   --primary-light: #e2e8f0;
   --primary-dark: #cbd5e1;
-  --accent: #e4b976;
-  --accent-light: #f0c674;
-  --accent-dark: #d4a562;
+  --accent: #81d6c5;
+  --accent-light: #a4eddf;
+  --accent-dark: #7dcebd;
   
   /* Dark mode glass effect */
   --glass-bg: rgba(15, 23, 42, 0.8);
@@ -284,4 +285,46 @@ body {
   background-color: #1e293b;
   /* Soften card borders in dark mode only */
   border-color: rgba(148, 163, 184, 0.24);
+}
+
+.site-width, .home-width {
+  width: min(70rem, 90%);
+  margin-inline: auto;
+}
+
+.masthead {
+  border-bottom: 1px solid color-mix(in srgb, var(--primary) 10%, transparent);
+}
+.masthead-scrolled {
+  background: color-mix(in srgb, var(--background) 93%, transparent);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 5px 24px #142e3908;
+}
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  font: bold 1.4rem/1 Georgia, serif;
+  color: var(--primary);
+  letter-spacing: -.045em;
+}
+.site-brand svg { color: var(--accent); }
+.nav-links a { font-size: .96rem; }
+.nav-links [aria-current="page"] { color: var(--accent); font-weight: 600; }
+.nav-links .nav-indicator { background: transparent; }
+.nav-indicator::after {
+  content: "";
+  position: absolute;
+  inset: auto .75rem 0;
+  height: 2px;
+  border-radius: 1rem;
+  background: var(--accent);
+}
+nav button, a, button { -webkit-tap-highlight-color: transparent; }
+button:not(:disabled) { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+::selection { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+@media (max-width: 40rem) {
+  .site-brand { font-size: 1.15rem; gap: .4rem; }
+  .site-brand svg { width: 2.1rem; }
 }

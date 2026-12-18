@@ -1,6 +1,7 @@
 import { getConfig } from '@/lib/config';
 import { getMarkdownContent, getBibtexContent, getTomlContent, getPageConfig } from '@/lib/content';
 import { parseBibTeX } from '@/lib/bibtexParser';
+import { shortVenue } from '@/lib/utils';
 import HomePageClient, { type HomePageLocaleData } from '@/components/home/HomePageClient';
 import { Publication } from '@/types/publication';
 import { BasePageConfig, PublicationPageConfig, TextPageConfig, CardPageConfig, CardItem, HighlightItem, ProfileCallout, ProjectItem, ExperiencePageConfig } from '@/types/page';
@@ -33,6 +34,9 @@ type PageData =
   | { type: 'experience'; id: string; config: ExperiencePageConfig };
 
 function processSections(sections: SectionConfig[], locale?: string): SectionConfig[] {
+  const allPubs = sections.some(s => s.type === 'publications' || s.type === 'projects')
+    ? parseBibTeX(getBibtexContent('publications.bib', locale), locale)
+    : [];
   return sections.map((section: SectionConfig) => {
     switch (section.type) {
       case 'markdown':
@@ -41,8 +45,6 @@ function processSections(sections: SectionConfig[], locale?: string): SectionCon
           content: section.source ? getMarkdownContent(section.source, locale) : '',
         };
       case 'publications': {
-        const bibtex = getBibtexContent('publications.bib', locale);
-        const allPubs = parseBibTeX(bibtex, locale);
         const filteredPubs = section.filter === 'selected'
           ? allPubs.filter((p) => p.selected)
           : allPubs;
@@ -59,12 +61,27 @@ function processSections(sections: SectionConfig[], locale?: string): SectionCon
         };
       }
       case 'projects': {
+        type ProjectConfig = ProjectItem & { publications?: string[] };
         const projectData = section.source
-          ? getTomlContent<{ projects: ProjectItem[] }>(section.source, locale)
+          ? getTomlContent<{ projects: ProjectConfig[] }>(section.source, locale)
           : null;
         return {
           ...section,
-          projects: projectData?.projects || [],
+          projects: (projectData?.projects || []).map(({ publications = [], ...project }) => {
+            const papers = publications.flatMap(id => {
+              const paper = allPubs.find(p => p.id === id);
+              if (!paper) {
+                console.warn(`Unknown publication "${id}" for project ${project.title}`);
+                return [];
+              }
+              return [paper];
+            }).sort((a, b) => a.year - b.year).map(paper => ({
+              label: [shortVenue(paper.journal || paper.conference || ''), paper.year].filter(Boolean).join(' '),
+              title: paper.title,
+              href: paper.url || (paper.doi ? `https://doi.org/${paper.doi}` : undefined),
+            }));
+            return { ...project, papers };
+          }),
         };
       }
       default:

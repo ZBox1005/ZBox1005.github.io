@@ -26,6 +26,8 @@ export interface CardItem {
     link?: string;
     image?: string;
     image_scale?: number;
+    profile_label?: string;
+    profile_url?: string;
 }
 
 export interface CardPageConfig extends BasePageConfig {
@@ -117,13 +119,13 @@ export interface PageSectionLink {
     label: string;
 }
 
-/** "Open to …" call-out in the sidebar "Currently" card — `[profile.open_to]` in about.toml. */
+/** "Open to …" call-out in the homepage introduction — `[profile.open_to]` in about.toml. */
 export interface ProfileCallout {
     label: string;
     href?: string;
 }
 
-/** One card in the sidebar "Highlights" panel — see content/highlights.toml. */
+/** One card in the homepage "Highlights" panel — see content/highlights.toml. */
 export interface HighlightItem {
     title: string;
     image: string;
@@ -142,7 +144,8 @@ export interface ProjectItem {
     title: string;
     subtitle: string;
     category: string;
-    year: string;
+    year?: string;
+    papers?: { label: string; title: string; href?: string }[];
     image: string;
     href: string;
 }

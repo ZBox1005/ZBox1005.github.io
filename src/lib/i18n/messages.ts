@@ -11,7 +11,6 @@ export interface LocaleMessages {
     light: string;
     dark: string;
     currentTheme: string;
-    cycleTheme: string;
   };
   profile: {
     email: string;
@@ -70,7 +69,6 @@ const en: LocaleMessages = {
     light: 'Light',
     dark: 'Dark',
     currentTheme: 'Current theme',
-    cycleTheme: 'Click to cycle theme',
   },
   profile: {
     email: 'Email',
@@ -129,7 +127,6 @@ const zh: LocaleMessages = {
     light: '浅色',
     dark: '深色',
     currentTheme: '当前主题',
-    cycleTheme: '点击切换主题',
   },
   profile: {
     email: '邮箱',

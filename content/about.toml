@@ -9,10 +9,10 @@ research_interests = [
   "ML for Healthcare"
 ]
 
-# Call-out under the roles in the sidebar "Currently" card.
+# Availability and CV in the homepage introduction.
 # Delete this block to remove it; `href` is optional.
 [profile.open_to]
-label = "Open to Summer 2027 internships"
+label = "Open to Summer 2027 research internships"
 href = "/files/Boxuan_Zhang_CV.pdf"
 
 [[sections]]

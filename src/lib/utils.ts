@@ -25,3 +25,8 @@ export function generateSlug(text: string): string {
     .replace(/[\s_-]+/g, '-')
     .replace(/^-+|-+$/g, '');
 }
+
+export function shortVenue(venue: string) {
+  if (/arxiv/i.test(venue)) return 'arXiv';
+  return venue.match(/\(([^()]+)\)$/)?.[1] || venue;
+}

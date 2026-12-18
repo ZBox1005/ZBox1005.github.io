@@ -6,6 +6,8 @@ import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Disclosure } from '@headlessui/react';
 import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
+import { SummitMark } from '@/components/home/Ridgeline';
+import { FileText } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import LanguageToggle from '@/components/ui/LanguageToggle';
@@ -163,13 +165,13 @@ export default function Navigation({
         <>
           <motion.div
             className={cn(
-              'animate-slide-down transition-all duration-300 ease-out',
+              'masthead transition-all duration-300 ease-out',
               scrolled
-                ? 'bg-background/80 backdrop-blur-xl border-b border-neutral-200/50 shadow-lg'
-                : 'bg-transparent'
+                ? 'masthead-scrolled'
+                : 'bg-background'
             )}
           >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="site-width">
               <div className="flex justify-between items-center h-16 lg:h-20">
                 <motion.div
                   whileHover={{ scale: 1.05 }}
@@ -178,9 +180,9 @@ export default function Navigation({
                 >
                   <Link
                     href="/"
-                    className="text-xl lg:text-2xl font-serif font-semibold text-primary hover:text-accent transition-colors duration-200"
+                    className="site-brand"
                   >
-                    {effectiveSiteTitle}
+                    <SummitMark />{effectiveSiteTitle}
                   </Link>
                 </motion.div>
 
@@ -188,13 +190,13 @@ export default function Navigation({
                   <div className="ml-10 flex items-center space-x-3">
                     <div
                       ref={navContainerRef}
-                      className="relative flex items-baseline space-x-1"
+                      className="nav-links relative flex items-center gap-2"
                       onMouseLeave={() => setHoveredHref(null)}
                     >
                       {indicatorStyle && (
                         <motion.div
                           className={cn(
-                            'absolute rounded-lg pointer-events-none',
+                            'absolute nav-indicator pointer-events-none',
                             hoveredHref && hoveredHref !== activeHref
                               ? 'bg-accent/[0.07]'
                               : 'bg-accent/10'
@@ -222,11 +224,12 @@ export default function Navigation({
                             key={item.target}
                             href={href}
                             data-nav-href={href}
+                            aria-current={isActive ? 'page' : undefined}
                             prefetch={true}
                             onClick={() => enableOnePageMode && setActiveHash(`#${item.target}`)}
                             onMouseEnter={() => setHoveredHref(href)}
                             className={cn(
-                              'relative px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-150',
+                              'relative inline-flex items-center gap-1.5 px-3 py-2 font-medium transition-colors duration-150',
                               isActive
                                 ? 'text-primary'
                                 : hoveredHref === href
@@ -234,6 +237,7 @@ export default function Navigation({
                                   : 'text-neutral-600'
                             )}
                           >
+                            {item.target === 'cv' && <FileText size={16} />}
                             {item.title}
                           </Link>
                         );

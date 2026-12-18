@@ -5,6 +5,9 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 import Profile from '@/components/home/Profile';
 import About from '@/components/home/About';
+import Highlights from '@/components/home/Highlights';
+import { useMessages } from '@/lib/i18n/useMessages';
+import './home.css';
 import SelectedPublications from '@/components/home/SelectedPublications';
 import News, { NewsItem } from '@/components/home/News';
 import ProjectShowcase from '@/components/home/ProjectShowcase';
@@ -57,6 +60,7 @@ interface HomePageClientProps {
 }
 
 export default function HomePageClient({ dataByLocale, defaultLocale }: HomePageClientProps) {
+  const messages = useMessages();
   const locale = useLocaleStore((state) => state.locale);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [wechatOpen, setWechatOpen] = useState(false);
@@ -78,109 +82,108 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
 
   return (
     <>
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 bg-background min-h-screen">
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-        <div className="lg:col-span-1">
-          <Profile
-            author={data.author}
-            social={data.social}
-            features={data.features}
-            researchInterests={data.researchInterests}
-            openTo={data.openTo}
-            currentRoles={data.currentRoles}
-            highlights={data.highlights}
-            sectionLinks={data.sectionLinks}
-            onOpenWeChat={openWeChat}
-          />
-        </div>
-
-        <div className="lg:col-span-2 space-y-8">
-          {data.pagesToShow.map((page) => (
-            <section
-              key={page.id}
-              id={page.type === 'about' && page.sections.some((section) => section.id === page.id) ? undefined : page.id}
-              className="scroll-mt-24 space-y-8"
-            >
-              {page.type === 'about' && page.sections.map((section: SectionConfig, index: number) => {
-                const delay = 0.2 + 0.1 * index;
-                switch (section.type) {
-                  case 'markdown':
-                    return (
-                      <div key={section.id} id={section.id} className="scroll-mt-24">
-                        <About
-                          content={section.content || ''}
-                          title={section.title}
-                          delay={delay}
-                          onOpenWeChat={openWeChat}
-                        />
-                      </div>
-                    );
-                  case 'publications':
-                    return (
-                      <div key={section.id} id={section.id} className="scroll-mt-24">
-                        <SelectedPublications
-                          publications={section.publications || []}
-                          title={section.title}
-                          enableOnePageMode={data.enableOnePageMode}
-                          delay={delay}
-                        />
-                      </div>
-                    );
-                  case 'list':
-                    return (
-                      <div key={section.id} id={section.id} className="scroll-mt-24">
-                        <News
-                          items={section.items || []}
-                          title={section.title}
-                          delay={delay}
-                        />
-                      </div>
-                    );
-                  case 'projects':
-                    return (
-                      <div key={section.id} id={section.id} className="scroll-mt-24">
-                        <ProjectShowcase
-                          projects={section.projects || []}
-                          title={section.title}
-                          delay={delay}
-                        />
-                      </div>
-                    );
-                  default:
-                    return null;
-                }
-              })}
-              {page.type === 'publication' && (
-                <PublicationsList
-                  config={page.config}
-                  publications={page.publications}
-                  embedded={true}
-                />
-              )}
-              {page.type === 'text' && (
-                <TextPage
-                  config={page.config}
-                  content={page.content}
-                  embedded={true}
-                />
-              )}
-              {page.type === 'card' && (
-                <CardPage
-                  config={page.config}
-                  embedded={true}
-                />
-              )}
-              {page.type === 'experience' && (
-                <ExperiencePage
-                  config={page.config}
-                  embedded={true}
-                />
-              )}
-            </section>
-          ))}
-        </div>
-      </div>
-
+    <div className="home">
+      {data.pagesToShow.map((page) => (
+        <section
+          key={page.id}
+          id={page.type === 'about' && page.sections.some((section) => section.id === page.id) ? undefined : page.id}
+          className={page.type === 'about' ? 'home-sections' : 'home-width py-10 scroll-mt-24'}
+        >
+          {page.type === 'about' && page.sections.map((section: SectionConfig, index: number) => {
+            const delay = Math.min(0.08 * index, 0.2);
+            switch (section.type) {
+              case 'markdown':
+                if (section.id === 'about') return (
+                  <Profile
+                    key={section.id}
+                    author={data.author}
+                    social={data.social}
+                    currentRoles={data.currentRoles}
+                    openTo={data.openTo}
+                    researchInterests={data.researchInterests}
+                    highlightsEnabled={data.highlights.length > 0}
+                    sectionLinks={data.sectionLinks}
+                    onOpenWeChat={openWeChat}
+                  >
+                    <About content={section.content || ''} title={section.title} delay={0} onOpenWeChat={openWeChat} />
+                  </Profile>
+                );
+                return (
+                  <div key={section.id} id={section.id} className="home-width home-section scroll-mt-24">
+                    <About
+                      content={section.content || ''}
+                      title={section.title}
+                      delay={delay}
+                      onOpenWeChat={openWeChat}
+                    />
+                  </div>
+                );
+              case 'publications':
+                return (
+                  <div key={section.id} id={section.id} className="home-width home-section scroll-mt-24">
+                    <SelectedPublications
+                      publications={section.publications || []}
+                      title={section.title}
+                      enableOnePageMode={data.enableOnePageMode}
+                      delay={delay}
+                    />
+                  </div>
+                );
+              case 'list':
+                return (
+                  <div key={section.id} id={section.id} className={`home-width home-section scroll-mt-24 ${data.highlights.length ? 'home-updates' : ''}`}>
+                    <News
+                      items={section.items || []}
+                      title={section.title}
+                      delay={delay}
+                    />
+                    {data.highlights.length > 0 && (
+                      <Highlights items={data.highlights} title={messages.profile.highlights} />
+                    )}
+                  </div>
+                );
+              case 'projects':
+                return (
+                  <div key={section.id} id={section.id} className="home-width home-section scroll-mt-24">
+                    <ProjectShowcase
+                      projects={section.projects || []}
+                      title={section.title}
+                      delay={delay}
+                    />
+                  </div>
+                );
+              default:
+                return null;
+            }
+          })}
+          {page.type === 'publication' && (
+            <PublicationsList
+              config={page.config}
+              publications={page.publications}
+              embedded={true}
+            />
+          )}
+          {page.type === 'text' && (
+            <TextPage
+              config={page.config}
+              content={page.content}
+              embedded={true}
+            />
+          )}
+          {page.type === 'card' && (
+            <CardPage
+              config={page.config}
+              embedded={true}
+            />
+          )}
+          {page.type === 'experience' && (
+            <ExperiencePage
+              config={page.config}
+              embedded={true}
+            />
+          )}
+        </section>
+      ))}
       <AnimatePresence>
         {showBackToTop && (
           <motion.button

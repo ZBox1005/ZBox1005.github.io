@@ -7,6 +7,8 @@ title = "Research Scientist Intern"
 subtitle = "Advanced Micro Devices"
 date = "2026.05 – present"
 image = "/logos/amd.png"
+profile_label = "Research Scientist Intern · AMD"
+profile_url = "https://amdgenai.github.io/team/"
 content = "[AMD GenAI Team](https://amdgenai.github.io/team/). Mentor: [Dr. Jiang Liu](https://joellliu.github.io/)."
 tags = ["Industry"]
 

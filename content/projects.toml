@@ -1,8 +1,9 @@
+# Use citation keys from publications.bib in display order, or year for standalone projects.
 [[projects]]
 title = "Dream2Discern"
 subtitle = "Learning from Hard Latent Variants"
 category = "Agentic AI"
-year = "2026"
+publications = ["zhang2027dream2discern"]
 image = "/papers/Dream2Discern2.png"
 href = "https://zbox1005.github.io/dream2discern-project/"
 
@@ -10,7 +11,7 @@ href = "https://zbox1005.github.io/dream2discern-project/"
 title = "AgentForesight"
 subtitle = "Online Auditing for Multi-Agent Systems"
 category = "Agentic AI"
-year = "2026"
+publications = ["zhang2026agentforesight"]
 image = "/projects/agent-foresight.jpg"
 href = "https://zbox1005.github.io/agent-foresight/"
 
@@ -18,7 +19,7 @@ href = "https://zbox1005.github.io/agent-foresight/"
 title = "MDMF"
 subtitle = "Micro-Defects Expose Macro-Fakes"
 category = "AI-Generated Content Detection"
-year = "2026"
+publications = ["zhang2026mdmf"]
 image = "/projects/mdmf.jpg"
 href = "https://zbox1005.github.io/MDMF-project/"
 
@@ -26,7 +27,7 @@ href = "https://zbox1005.github.io/MDMF-project/"
 title = "MemEye"
 subtitle = "Visual-Centric Evaluation for Multimodal Agent Memory"
 category = "Multimodal Agents"
-year = "2026"
+publications = ["guo2027memeye"]
 image = "/projects/memeye.jpg"
 href = "https://minghokwok.github.io/MemEye/"
 
@@ -34,7 +35,7 @@ href = "https://minghokwok.github.io/MemEye/"
 title = "Agent Matrix"
 subtitle = "Evaluating Self-Replication Risk in LLM Agents"
 category = "AI Safety"
-year = "2025"
+publications = ["zhang2025dive"]
 image = "/projects/agent-matrix.jpg"
 href = "https://arxiv.org/abs/2509.25302"
 
@@ -42,7 +43,7 @@ href = "https://arxiv.org/abs/2509.25302"
 title = "CoT-UQ"
 subtitle = "Uncertainty Quantification with Chain-of-Thought"
 category = "LLM Reliability"
-year = "2025"
+publications = ["zhang2025cot"]
 image = "/projects/cot-uq.jpg"
 href = "https://github.com/ZBox1005/CoT-UQ"
 
@@ -50,6 +51,6 @@ href = "https://github.com/ZBox1005/CoT-UQ"
 title = "CoVer"
 subtitle = "Input Expansion for Out-of-Distribution Detection"
 category = "Trustworthy ML"
-year = "2024"
+publications = ["zhang2024if", "zhang2026unveiling"]
 image = "/projects/cover.jpg"
 href = "https://confidence-average.github.io/"
